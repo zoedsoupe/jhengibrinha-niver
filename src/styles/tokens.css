@@ -1,0 +1,65 @@
+:root {
+  /* Color Tokens */
+  --color-primary-50: #ffe4f0;
+  --color-primary-100: #ffb8d9;
+  --color-primary-200: #ff8cc6;
+  --color-primary-300: #ff5cb3;
+  --color-primary-400: #ff2ca0;
+  --color-primary-500: #e6008c;
+
+  --color-secondary-blue: #b8e6ff;
+  --color-secondary-purple: #e6ccff;
+  --color-secondary-yellow: #fff4b8;
+  --color-secondary-mint: #b8ffe6;
+
+  --color-neutral-white: #ffffff;
+  --color-neutral-light: #fff9fc;
+  --color-neutral-gray: #e5e5e5;
+  --color-neutral-dark: #4a4a4a;
+
+  --color-glow: rgba(255, 92, 179, 0.4);
+
+  /* Typography */
+  --font-primary: "Fredoka", "Comic Sans MS", cursive;
+  --font-display: "Bubblegum Sans", cursive;
+  --font-fallback: system-ui, sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Animation Durations */
+  --duratign-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-fall: 3000ms;
+  --duration-fall-fast: 2000ms;
+
+  /* Easings */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-linear: linear;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(255, 92, 179, 0.15);
+  --shadow-md: 0 4px 16px rgba(255, 92, 179, 0.2);
+  --shadow-lg: 0 8px 24px rgba(255, 92, 179, 0.25);
+  --shadow-glow: 0 0 20px rgba(255, 92, 179, 0.4);
+}

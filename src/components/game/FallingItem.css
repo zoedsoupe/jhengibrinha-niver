@@ -1,0 +1,35 @@
+.falling-item {
+  position: absolute;
+  top: -100px;
+  font-size: 3rem;
+  cursor: pointer;
+  user-select: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  transition: transform 150ms ease;
+  z-index: 10;
+  touch-action: none;
+
+  /* Hardware acceleration */
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.falling-item:active {
+  transform: scale(1.2);
+}
+
+/* Falling animation */
+.falling-item--falling {
+  animation: fall var(--duration-fall) linear forwards;
+}
+
+/* Caught animation */
+.falling-item--caught {
+  animation: caught var(--duration-normal) ease-out forwards;
+}
+
+/* Remove from display when missed */
+.falling-item--missed {
+  display: none;
+}
