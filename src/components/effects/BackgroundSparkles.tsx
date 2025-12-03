@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./BackgroundSparkles.css";
 
 interface Sparkle {
@@ -11,10 +11,8 @@ interface Sparkle {
 }
 
 export function BackgroundSparkles() {
-  const [sparkles, setSparkles] = useState<Sparkle[]>([]);
-
-  useEffect(() => {
-    // Generate 15-20 sparkles randomly positioned
+  // Generate sparkles once during initialization (lazy initialization)
+  const [sparkles] = useState<Sparkle[]>(() => {
     const sparkleCount = Math.floor(Math.random() * 6) + 15;
     const newSparkles: Sparkle[] = [];
 
@@ -29,8 +27,8 @@ export function BackgroundSparkles() {
       });
     }
 
-    setSparkles(newSparkles);
-  }, []);
+    return newSparkles;
+  });
 
   return (
     <div className="background-sparkles">

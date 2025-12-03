@@ -47,7 +47,7 @@ export function GameContainer({
     (id: string, type: ItemType, message: string, x: number, y: number) => {
       playItemCatchSound();
       spawnConfetti(x, y, type);
-      handleCatch(id, type, message, x, y);
+      handleCatch(id, type, message);
     },
     [playItemCatchSound, spawnConfetti, handleCatch],
   );

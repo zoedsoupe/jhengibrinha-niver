@@ -9,10 +9,10 @@ export function weightedRandom<T extends string>(
   weights: Record<T, number>,
 ): T {
   const items = Object.keys(weights) as T[];
-  const totalWeight = Object.values(weights).reduce(
-    (a: number, b: number) => (a as number) + (b as number),
+  const totalWeight = (Object.values(weights) as number[]).reduce(
+    (a, b) => a + b,
     0,
-  ) as number;
+  );
   let random = Math.random() * totalWeight;
 
   for (const item of items) {

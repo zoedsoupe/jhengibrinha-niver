@@ -19,10 +19,8 @@ interface ConfettiProps {
 }
 
 export function Confetti({ x, y, color, onComplete }: ConfettiProps) {
-  const [particles, setParticles] = useState<ConfettiParticle[]>([]);
-
-  useEffect(() => {
-    // Generate 8-12 particles in a burst
+  // Generate particles once on mount using useState with function initializer
+  const [particles] = useState<ConfettiParticle[]>(() => {
     const particleCount = Math.floor(Math.random() * 5) + 8;
     const newParticles: ConfettiParticle[] = [];
 
@@ -41,15 +39,17 @@ export function Confetti({ x, y, color, onComplete }: ConfettiProps) {
       });
     }
 
-    setParticles(newParticles);
+    return newParticles;
+  });
 
-    // Clean up after animation completes
+  // Clean up after animation completes
+  useEffect(() => {
     const timer = setTimeout(() => {
       onComplete?.();
     }, 600); // Match animation duration
 
     return () => clearTimeout(timer);
-  }, [x, y, color, onComplete]);
+  }, [onComplete]);
 
   return (
     <div className="confetti-container">

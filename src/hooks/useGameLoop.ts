@@ -86,12 +86,25 @@ export function useGameLoop(onGameEnd: (stats: GameStats) => void) {
     });
   }, []);
 
+  // Dismiss message
+  const dismissMessage = useCallback(() => {
+    setGameState((prev) => ({
+      ...prev,
+      currentMessage: null,
+    }));
+    if (messageTimeoutRef.current) {
+      clearTimeout(messageTimeoutRef.current);
+      messageTimeoutRef.current = null;
+    }
+  }, []);
+
   // Handle catch
   const handleCatch = useCallback(
-    (id: string, type: ItemType, message: string, x: number, y: number) => {
+    (id: string, type: ItemType, message: string) => {
       setGameState((prev) => {
         const points = GAME_CONFIG.points[type];
         const newItemsCaught = prev.itemsCaught + 1;
+        const hasWon = newItemsCaught >= GAME_CONFIG.targetItems;
 
         return {
           ...prev,
@@ -103,6 +116,7 @@ export function useGameLoop(onGameEnd: (stats: GameStats) => void) {
             [type]: prev.itemCountsByType[type] + 1,
           },
           currentMessage: message,
+          gameStatus: hasWon ? "ended" : prev.gameStatus,
         };
       });
 
@@ -114,7 +128,7 @@ export function useGameLoop(onGameEnd: (stats: GameStats) => void) {
         dismissMessage();
       }, GAME_CONFIG.messageDuration);
     },
-    [],
+    [dismissMessage],
   );
 
   // Handle miss
@@ -124,18 +138,6 @@ export function useGameLoop(onGameEnd: (stats: GameStats) => void) {
       activeItems: prev.activeItems.filter((item) => item.id !== id),
       itemsMissed: prev.itemsMissed + 1,
     }));
-  }, []);
-
-  // Dismiss message
-  const dismissMessage = useCallback(() => {
-    setGameState((prev) => ({
-      ...prev,
-      currentMessage: null,
-    }));
-    if (messageTimeoutRef.current) {
-      clearTimeout(messageTimeoutRef.current);
-      messageTimeoutRef.current = null;
-    }
   }, []);
 
   // Spawn loop
@@ -187,14 +189,9 @@ export function useGameLoop(onGameEnd: (stats: GameStats) => void) {
     return () => clearInterval(timer);
   }, [gameState.gameStatus, gameState.startTime]);
 
-  // Win condition check
+  // Call onGameEnd when game status changes to "ended"
   useEffect(() => {
-    if (
-      gameState.gameStatus === "playing" &&
-      gameState.itemsCaught >= GAME_CONFIG.targetItems
-    ) {
-      setGameState((prev) => ({ ...prev, gameStatus: "ended" }));
-
+    if (gameState.gameStatus === "ended") {
       const stats: GameStats = {
         score: gameState.score,
         itemsCaught: gameState.itemsCaught,
@@ -207,8 +204,8 @@ export function useGameLoop(onGameEnd: (stats: GameStats) => void) {
     }
   }, [
     gameState.gameStatus,
-    gameState.itemsCaught,
     gameState.score,
+    gameState.itemsCaught,
     gameState.itemsMissed,
     gameState.timeElapsed,
     gameState.itemCountsByType,
